@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090910">
+  <title>AVIZ | آویز</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">A</div>
+    <div><h1>آویز<span>.</span></h1><small>بازار آنلاین تو</small></div>
+  </div>
+  <button id="accountBtn" class="avatar">♙</button>
+</header>
+
+<main id="home" class="page">
+  <section class="hero">
+    <small>AVIZ MARKETPLACE</small>
+    <h2>هر چیزی، یک<br><span>آویز</span> دارد!</h2>
+    <p>خرید و فروش آسان، سریع و ساده</p>
+    <button class="primary" id="addBtn">＋ ثبت آگهی</button>
+  </section>
+
+  <input id="search" class="search" placeholder="⌕ جستجوی آگهی...">
+
+  <h3>دسته‌بندی‌ها</h3>
+  <div class="categories">
+    <button data-cat="همه" class="active">همه</button>
+    <button data-cat="موبایل">موبایل</button>
+    <button data-cat="دیجیتال">دیجیتال</button>
+    <button data-cat="خانه">خانه</button>
+    <button data-cat="پوشاک">پوشاک</button>
+    <button data-cat="وسایل نقلیه">نقلیه</button>
+    <button data-cat="املاک">املاک</button>
+    <button data-cat="خدمات">خدمات</button>
+  </div>
+
+  <div class="section-title">
+    <h3>آگهی‌های تازه</h3>
+    <select id="sort">
+      <option value="new">جدیدترین</option>
+      <option value="cheap">ارزان‌ترین</option>
+      <option value="expensive">گران‌ترین</option>
+    </select>
+  </div>
+
+  <div id="ads" class="grid"></div>
+  <p id="empty" class="empty" hidden>آگهی‌ای پیدا نشد.</p>
+</main>
+
+<main id="detail" class="page" hidden>
+  <button class="back" data-back>→ بازگشت</button>
+  <div id="detailContent"></div>
+</main>
+
+<main id="favoritesPage" class="page" hidden>
+  <h2>♡ علاقه‌مندی‌ها</h2>
+  <div id="favoriteAds" class="grid"></div>
+</main>
+
+<main id="conversationsPage" class="page" hidden>
+  <h2>گفت‌وگوهای من</h2>
+  <div id="conversationList" class="conversation-list"></div>
+</main>
+
+<main id="chatPage" class="page" hidden>
+  <button class="back" id="chatBack">→ بازگشت</button>
+  <div class="chat">
+    <h3 id="chatTitle">گفت‌وگو</h3>
+    <div id="messages" class="messages"></div>
+    <form id="chatForm">
+      <input id="chatInput" placeholder="پیامت را بنویس..." required>
+      <button class="primary">➤</button>
+    </form>
+  </div>
+</main>
+
+<nav class="nav">
+  <button data-page="home">⌂<small>خانه</small></button>
+  <button data-page="favoritesPage">♡<small>علاقه‌مندی</small></button>
+  <button id="navAdd" class="add-nav">＋</button>
+  <button data-page="conversationsPage">☏<small>چت‌ها</small></button>
+  <button id="navProfile">♙<small>پروفایل</small></button>
+</nav>
+
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <div class="logo big">A</div>
+    <h2 id="authTitle">ساخت حساب آویز</h2>
+    <form id="authForm">
+      <label>شماره تلفن</label>
+      <input id="phone" type="tel" placeholder="09xxxxxxxxx" required>
+      <div id="signup">
+        <label>نام</label>
+        <input id="name" placeholder="نام شما">
+        <label>عکس پروفایل</label>
+        <input id="avatarFile" type="file" accept="image/*">
+      </div>
+      <button class="primary full">ادامه</button>
+    </form>
+    <button id="switchAuth" class="link">قبلاً حساب دارم؟ ورود</button>
+    <p class="note">نسخه آزمایشی؛ ورود پیامکی واقعی فعال نیست.</p>
+  </div>
+</div>
+
+<div class="modal" id="adModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>＋ ثبت آگهی جدید</h2>
+    <form id="adForm">
+      <label>عنوان آگهی</label>
+      <input id="adTitle" maxlength="70" required>
+
+      <label>دسته‌بندی اصلی</label>
+      <select id="adCategory" required>
+        <option value="">انتخاب دسته</option>
+        <option>موبایل</option>
+        <option>دیجیتال</option>
+        <option>خانه</option>
+        <option>پوشاک</option>
+        <option>وسایل نقلیه</option>
+        <option>املاک</option>
+        <option>خدمات</option>
+      </select>
+
+      <div id="subCategoryBox" hidden>
+        <label>زیر‌دسته‌بندی</label>
+        <select id="adSubCategory"></select>
+      </div>
+
+      <div id="matchWarning" class="match-warning" hidden></div>
+
+      <label>قیمت (تومان)</label>
+      <input id="adPrice" type="number" min="0" required>
+
+      <label>توضیحات</label>
+      <textarea id="adDescription" rows="4"></textarea>
+
+      <label>انتخاب لوکیشن</label>
+      <button type="button" id="getLocation" class="location-button">
+        📍 انتخاب موقعیت مکانی من
+      </button>
+      <p id="locationStatus" class="note">موقعیت انتخاب نشده است.</p>
+      <input type="hidden" id="adLat">
+      <input type="hidden" id="adLng">
+
+      <label>عکس و ویدیو</label>
+      <label class="file-picker">
+        <span>＋</span>
+        انتخاب چند عکس و ویدیو
+        <input id="mediaFiles" type="file" accept="image/*,video/*" multiple hidden>
+      </label>
+      <div id="mediaPreview" class="preview-grid"></div>
+
+      <button class="primary full">انتشار آگهی</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="profileModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>پروفایل من</h2>
+    <div id="profileInfo"></div>
+    <div class="menu">
+      <button id="myAds">▤ آگهی‌های من</button>
+      <button id="editProfile">✎ ویرایش پروفایل</button>
+      <button id="settings">⚙ تنظیمات</button>
+      <button id="logout" class="danger">↪ خروج</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>تنظیمات</h2>
+    <label class="setting">تم تاریک
+      <input type="checkbox" id="darkMode">
+    </label>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
