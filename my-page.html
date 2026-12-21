@@ -1,0 +1,2884 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #090910;
+  --surface: #151420;
+  --surface2: #211c30;
+  --border: #302940;
+  --text: #fff;
+  --muted: #aaa3b8;
+  --purple: #984fff;
+  --purple2: #c39aff;
+  --danger: #ff647d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 95px;
+}
+
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+[hidden] { display: none !important; }
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+.brand { display: flex; align-items: center; gap: 11px; }
+
+.logo {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(140deg, #c59aff, #7135d4);
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 0 0 20px #914dff55;
+}
+
+.brand h1 { font-size: 21px; margin: 0; }
+.brand h1 span { color: var(--purple2); }
+.brand small { font-size: 10px; color: var(--muted); }
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: white;
+  font-size: 23px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* =====================================
+   LAYOUT
+===================================== */
+
+.page { max-width: 900px; margin: auto; padding: 17px; }
+
+.hero {
+  padding: 24px;
+  border: 1px solid #68419b;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 90% 15%, #914dff66, transparent 40%),
+    linear-gradient(130deg, #171020, #281440);
+}
+
+.hero small { color: #d2b6ff; letter-spacing: 2px; font-size: 10px; }
+.hero h2 { font-size: 29px; line-height: 1.9; margin: 10px 0; }
+.hero h2 span { color: #c49aff; }
+.hero p { font-size: 12px; color: #d4c7e4; margin-bottom: 16px; }
+
+.primary {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(110deg, #7030d0, #aa69ff);
+  box-shadow: 0 5px 18px #914dff33;
+}
+
+.full { width: 100%; margin-top: 17px; }
+
+.search {
+  display: block;
+  width: 100%;
+  height: 52px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin: 20px 0;
+  outline: none;
+  font-size: 13px;
+}
+
+.search:focus { border-color: var(--purple); }
+
+h3 { font-size: 16px; margin: 20px 0 13px; }
+
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.categories::-webkit-scrollbar { display: none; }
+
+.categories button {
+  flex: 0 0 auto;
+  padding: 10px 17px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+.categories button.active {
+  background: #34214e;
+  color: white;
+  border-color: var(--purple);
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 27px;
+}
+
+.section-title select {
+  padding: 9px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+/* =====================================
+   AD CARDS
+===================================== */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ad-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  min-width: 0;
+  transition: 0.2s;
+}
+
+.ad-card:active { transform: scale(0.98); }
+
+.ad-card-image {
+  position: relative;
+  width: 100%;
+  height: 145px;
+  background: var(--surface2);
+}
+
+.ad-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.no-image {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  color: var(--purple2);
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #0009;
+  border: 0;
+  color: white;
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+}
+
+.favorite-btn.active { color: #ff5b7a; }
+
+.ad-card-info { padding: 12px; }
+
+.ad-card-info h3 {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.ad-card-info strong {
+  display: block;
+  color: var(--purple2);
+  font-weight: 700;
+  font-size: 12px;
+  margin: 9px 0;
+}
+
+.ad-card-info p {
+  color: var(--muted);
+  font-size: 10px;
+  margin: 0 0 4px;
+}
+
+.ad-card-info small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.ad-card-info .sub-cat {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface2);
+  color: var(--purple2);
+  font-size: 9px;
+  margin-top: 5px;
+}
+
+.ad-card-info .location-tag {
+  display: block;
+  color: var(--muted);
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+body.light .ad-card-info .sub-cat {
+  background: #ede4ff;
+  color: #592a92;
+}
+
+.empty { text-align: center; color: var(--muted); padding: 40px; }
+
+/* =====================================
+   BOTTOM NAV
+===================================== */
+
+.nav {
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 73px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.nav button {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 23px;
+}
+
+.nav small { font-size: 9px; }
+
+.nav .add-nav {
+  background: linear-gradient(140deg, #c59aff, #7135d4);
+  color: white;
+  width: 49px;
+  height: 49px;
+  justify-content: center;
+  border-radius: 16px;
+  margin-top: -27px;
+  border: 4px solid var(--bg);
+  font-size: 28px;
+}
+
+/* =====================================
+   MODALS
+===================================== */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #000c;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal.show { display: flex; }
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 25px 19px 30px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 23px 23px 0 0;
+}
+
+.modal-box h2 { font-size: 19px; margin: 12px 0 20px; }
+
+.close {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.modal-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-box form > label { font-size: 12px; margin-top: 8px; }
+
+.modal-box input:not([type=file]),
+.modal-box textarea,
+.modal-box select {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  outline: none;
+  font-size: 12px;
+}
+
+.modal-box input:focus,
+.modal-box textarea:focus,
+.modal-box select:focus { border-color: var(--purple); }
+
+.modal-box textarea { resize: vertical; line-height: 2; }
+
+/* انتخاب کشور و شهر */
+.location-selects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.location-selects select {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font-size: 12px;
+}
+
+.location-selects select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.note {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  display: block;
+  margin: 15px auto;
+  border: 0;
+  background: none;
+  color: var(--purple2);
+  font-size: 12px;
+}
+
+.file-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  min-height: 110px;
+  border: 2px dashed #8152b8;
+  background: #241936;
+  color: #d7baff;
+  border-radius: 14px;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.file-picker span { font-size: 27px; }
+
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.preview-item {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface2);
+}
+
+.preview-item img,
+.preview-item video {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+}
+
+.preview-item button {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: #e23c5b;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 3px 7px;
+}
+
+/* =====================================
+   SUBCATEGORY & MATCH WARNING
+===================================== */
+
+#subCategoryBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: slideDown 0.25s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.match-warning {
+  padding: 12px 14px;
+  border-radius: 11px;
+  font-size: 11px;
+  line-height: 2;
+  margin-top: 4px;
+  border: 1px solid;
+  animation: slideDown 0.25s ease;
+}
+
+.match-warning.warn {
+  background: #3a2612;
+  border-color: #d99b3a;
+  color: #ffcf7a;
+}
+
+.match-warning.ok {
+  background: #163024;
+  border-color: #3d8a5c;
+  color: #8df0b5;
+}
+
+.match-warning strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.match-warning ul {
+  margin: 4px 0 0;
+  padding: 0 18px 0 0;
+}
+
+.match-warning li { margin: 2px 0; }
+
+body.light .match-warning.warn {
+  background: #fff4e0;
+  border-color: #e6a94a;
+  color: #8a5a00;
+}
+
+body.light .match-warning.ok {
+  background: #e8f7ee;
+  border-color: #4aad70;
+  color: #1a6e3c;
+}
+
+/* =====================================
+   PROFILE & MENU
+===================================== */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.menu button {
+  text-align: right;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.menu .danger { color: var(--danger); }
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.setting input {
+  accent-color: var(--purple);
+  width: 20px;
+  height: 20px;
+}
+
+/* =====================================
+   DETAIL PAGE
+===================================== */
+
+.back {
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--purple2);
+  margin-bottom: 15px;
+}
+
+.detail-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.detail-media {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #100d18;
+  display: block;
+}
+
+.detail-main h2 { font-size: 21px; line-height: 1.9; margin: 18px 0; }
+
+.detail-price {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--purple2);
+  margin: 12px 0;
+}
+
+.detail-description {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 17px;
+  border-radius: 14px;
+  margin: 12px 0 18px;
+  line-height: 2.3;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ad-information {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 14px;
+  margin: 15px 0;
+  font-size: 12px;
+  line-height: 2.2;
+  color: var(--muted);
+}
+
+.ad-information strong { color: var(--text); }
+
+.seller-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 14px;
+  margin: 15px 0;
+}
+
+.seller-box h3 { margin-top: 0; }
+
+.seller-information {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.seller-information img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--surface2);
+  flex-shrink: 0;
+}
+
+.avatar-placeholder {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: #252033;
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.seller-information div { min-width: 0; }
+.seller-information strong { font-size: 13px; }
+.seller-information p { color: var(--muted); font-size: 11px; margin: 5px 0 0; }
+
+.seller-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.call-seller,
+.chat-btn {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 13px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: 0;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+.call-seller {
+  background: #193d2d;
+  color: #8df0b5;
+  border: 1px solid #347b53;
+}
+
+.chat-btn {
+  background: linear-gradient(120deg, #7133c8, #a45bff);
+  color: white;
+}
+
+.call-seller:active,
+.chat-btn:active { transform: scale(0.97); }
+
+.detail-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.detail-actions button {
+  flex: 1;
+  min-width: 130px;
+  padding: 12px;
+  border-radius: 11px;
+  border: 1px solid var(--purple);
+  background: transparent;
+  color: var(--purple2);
+  cursor: pointer;
+}
+
+.detail-actions button.danger-btn {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* =====================================
+   CHAT
+===================================== */
+
+.chat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.chat h3 {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+
+.messages {
+  height: 55vh;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  max-width: 80%;
+  padding: 11px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.message small {
+  display: block;
+  font-size: 9px;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+.my-message {
+  align-self: flex-start;
+  background: #56258b;
+  color: white;
+}
+
+.other-message {
+  align-self: flex-end;
+  background: var(--surface2);
+  color: var(--text);
+}
+
+#chatForm {
+  display: flex;
+  flex-direction: row;
+  padding: 10px;
+  gap: 8px;
+}
+
+#chatForm input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 11px;
+  outline: none;
+  font-size: 12px;
+}
+
+/* =====================================
+   CONVERSATIONS
+===================================== */
+
+.conversation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.conversation-item {
+  width: 100%;
+  text-align: right;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.conversation-item:active { transform: scale(0.98); }
+.conversation-item strong { display: block; font-size: 13px; }
+.conversation-item p { color: var(--muted); font-size: 11px; margin: 7px 0 0; }
+
+/* =====================================
+   PROFILE INFO
+===================================== */
+
+#profileInfo .seller-information {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+}
+
+#profileInfo .seller-information img {
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px;
+  max-width: 58px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+#profileInfo .avatar-placeholder {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #252033;
+  font-size: 25px;
+}
+
+#profileInfo .seller-information div { min-width: 0; }
+#profileInfo .seller-information strong { font-size: 15px; }
+#profileInfo .seller-information p { font-size: 12px; margin-top: 5px; }
+
+/* =====================================
+   LIGHT THEME
+===================================== */
+
+body.light {
+  --bg: #f4f1fa;
+  --surface: #fff;
+  --surface2: #eee8f8;
+  --border: #e2d9ed;
+  --text: #211a2d;
+  --muted: #777084;
+}
+
+body.light .header,
+body.light .nav { background: #fff; }
+
+body.light .avatar { color: #211a2d; }
+body.light .modal-box { background: #faf8fd; }
+
+body.light .modal-box input:not([type=file]),
+body.light .modal-box textarea,
+body.light .modal-box select,
+body.light .location-selects select { background: #fff; color: #211a2d; }
+
+body.light .menu button { background: #fff; color: #211a2d; }
+body.light .close { color: #211a2d; }
+
+body.light .hero {
+  background:
+    radial-gradient(circle at 90% 15%, #b78aff88, transparent 40%),
+    linear-gradient(130deg, #f7f2ff, #e9dcff);
+  border-color: #c9a8f0;
+}
+
+body.light .hero small { color: #7135d4; }
+body.light .hero h2 { color: #211a2d; }
+body.light .hero h2 span { color: #7135d4; }
+body.light .hero p { color: #5a4d6c; }
+
+body.light .categories button.active {
+  background: #e9dcff;
+  color: #4a1f8f;
+  border-color: var(--purple);
+}
+
+body.light .my-message { background: #7135d4; color: white; }
+body.light .other-message { background: #efe8fa; color: #211a2d; }
+
+body.light .ad-information { color: #5a4d6c; }
+body.light .ad-information strong { color: #211a2d; }
+
+body.light .detail-media { background: #f0ebf8; }
+
+body.light .call-seller { background: #d4f5e0; color: #1a7a44; border-color: #7fd4a3; }
+
+body.light .file-picker {
+  background: #f5eeff;
+  color: #592a92;
+  border-color: #b78aff;
+}
+
+body.light #chatForm input { background: #fff; color: #211a2d; }
+
+body.light .search { background: #fff; }
+body.light .search::placeholder { color: #999; }
+
+body.light .avatar-placeholder { background: #e0d6f0; color: #4a1f8f; }
+
+body.light .nav .add-nav { border-color: #f4f1fa; }
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (min-width: 650px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .modal { align-items: center; }
+  .modal-box { border-radius: 22px; }
+  .detail-media { max-height: 500px; }
+}
+
+@media (max-width: 480px) {
+  .page { padding: 13px; }
+  .hero { padding: 20px; }
+  .hero h2 { font-size: 27px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .ad-card-info { padding: 10px; }
+  .ad-card-info h3 { font-size: 12px; }
+  .modal-box { padding: 23px 15px 28px; }
+}
+
+@media (max-width: 350px) {
+  .seller-actions { grid-template-columns: 1fr; }
+  .location-selects { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090910">
+  <title>AVIZ | آویز</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="logo">A</div>
+    <div><h1>آویز<span>.</span></h1><small>بازار آنلاین تو</small></div>
+  </div>
+  <button id="accountBtn" class="avatar">♙</button>
+</header>
+
+<main id="home" class="page">
+  <section class="hero">
+    <small>AVIZ MARKETPLACE</small>
+    <h2>هر چیزی، یک<br><span>آویز</span> دارد!</h2>
+    <p>خرید و فروش آسان، سریع و ساده</p>
+    <button class="primary" id="addBtn">＋ ثبت آگهی</button>
+  </section>
+
+  <input id="search" class="search" placeholder="⌕ جستجوی آگهی...">
+
+  <h3>دسته‌بندی‌ها</h3>
+  <div class="categories">
+    <button data-cat="همه" class="active">همه</button>
+    <button data-cat="موبایل">موبایل</button>
+    <button data-cat="دیجیتال">دیجیتال</button>
+    <button data-cat="خانه">خانه</button>
+    <button data-cat="پوشاک">پوشاک</button>
+    <button data-cat="وسایل نقلیه">نقلیه</button>
+    <button data-cat="املاک">املاک</button>
+    <button data-cat="خدمات">خدمات</button>
+  </div>
+
+  <div class="section-title">
+    <h3>آگهی‌های تازه</h3>
+    <select id="sort">
+      <option value="new">جدیدترین</option>
+      <option value="cheap">ارزان‌ترین</option>
+      <option value="expensive">گران‌ترین</option>
+    </select>
+  </div>
+
+  <div id="ads" class="grid"></div>
+  <p id="empty" class="empty" hidden>آگهی‌ای پیدا نشد.</p>
+</main>
+
+<main id="detail" class="page" hidden>
+  <button class="back" data-back>→ بازگشت</button>
+  <div id="detailContent"></div>
+</main>
+
+<main id="favoritesPage" class="page" hidden>
+  <h2>♡ علاقه‌مندی‌ها</h2>
+  <div id="favoriteAds" class="grid"></div>
+</main>
+
+<main id="conversationsPage" class="page" hidden>
+  <h2>گفت‌وگوهای من</h2>
+  <div id="conversationList" class="conversation-list"></div>
+</main>
+
+<main id="chatPage" class="page" hidden>
+  <button class="back" id="chatBack">→ بازگشت</button>
+  <div class="chat">
+    <h3 id="chatTitle">گفت‌وگو</h3>
+    <div id="messages" class="messages"></div>
+    <form id="chatForm">
+      <input id="chatInput" placeholder="پیامت را بنویس..." required>
+      <button class="primary">➤</button>
+    </form>
+  </div>
+</main>
+
+<nav class="nav">
+  <button data-page="home">⌂<small>خانه</small></button>
+  <button data-page="favoritesPage">♡<small>علاقه‌مندی</small></button>
+  <button id="navAdd" class="add-nav">＋</button>
+  <button data-page="conversationsPage">☏<small>چت‌ها</small></button>
+  <button id="navProfile">♙<small>پروفایل</small></button>
+</nav>
+
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <div class="logo big">A</div>
+    <h2 id="authTitle">ساخت حساب آویز</h2>
+    <form id="authForm">
+      <label>شماره تلفن</label>
+      <input id="phone" type="tel" placeholder="09xxxxxxxxx" required>
+      <div id="signup">
+        <label>نام</label>
+        <input id="name" placeholder="نام شما">
+        <label>عکس پروفایل</label>
+        <input id="avatarFile" type="file" accept="image/*">
+      </div>
+      <button class="primary full">ادامه</button>
+    </form>
+    <button id="switchAuth" class="link">قبلاً حساب دارم؟ ورود</button>
+    <p class="note">نسخه آزمایشی؛ ورود پیامکی واقعی فعال نیست.</p>
+  </div>
+</div>
+
+<div class="modal" id="adModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>＋ ثبت آگهی جدید</h2>
+    <form id="adForm">
+      <label>عنوان آگهی</label>
+      <input id="adTitle" maxlength="70" required>
+
+      <label>دسته‌بندی اصلی</label>
+      <select id="adCategory" required>
+        <option value="">انتخاب دسته</option>
+        <option>موبایل</option>
+        <option>دیجیتال</option>
+        <option>خانه</option>
+        <option>پوشاک</option>
+        <option>وسایل نقلیه</option>
+        <option>املاک</option>
+        <option>خدمات</option>
+      </select>
+
+      <div id="subCategoryBox" hidden>
+        <label>زیر‌دسته‌بندی</label>
+        <select id="adSubCategory"></select>
+      </div>
+
+      <div id="matchWarning" class="match-warning" hidden></div>
+
+      <label>قیمت (تومان)</label>
+      <input id="adPrice" type="number" min="0" required>
+
+      <label>توضیحات</label>
+      <textarea id="adDescription" rows="4"></textarea>
+
+      <label>موقعیت مکانی</label>
+      <div class="location-selects">
+        <select id="adCountry" required>
+          <option value="">انتخاب کشور</option>
+        </select>
+        <select id="adCity" required disabled>
+          <option value="">اول کشور را انتخاب کن</option>
+        </select>
+      </div>
+
+      <label>عکس و ویدیو</label>
+      <label class="file-picker">
+        <span>＋</span>
+        انتخاب چند عکس و ویدیو
+        <input id="mediaFiles" type="file" accept="image/*,video/*" multiple hidden>
+      </label>
+      <div id="mediaPreview" class="preview-grid"></div>
+
+      <button class="primary full">انتشار آگهی</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="profileModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>پروفایل من</h2>
+    <div id="profileInfo"></div>
+    <div class="menu">
+      <button id="myAds">▤ آگهی‌های من</button>
+      <button id="editProfile">✎ ویرایش پروفایل</button>
+      <button id="settings">⚙ تنظیمات</button>
+      <button id="logout" class="danger">↪ خروج</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>تنظیمات</h2>
+    <label class="setting">تم تاریک
+      <input type="checkbox" id="darkMode">
+    </label>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<script>
+(function(){
+  var _log = console.log, _warn = console.warn, _error = console.error, _info = console.info;
+  function send(type, args) {
+    try {
+      parent.postMessage({
+        __playground: true,
+        type: type,
+        args: Array.prototype.slice.call(args)
+      }, '*');
+    } catch(e){}
+  }
+  console.log   = function(){ send('log', arguments);   try{_log.apply(console, arguments);}catch(e){} };
+  console.info  = function(){ send('info', arguments);  try{_info.apply(console, arguments);}catch(e){} };
+  console.warn  = function(){ send('warn', arguments);  try{_warn.apply(console, arguments);}catch(e){} };
+  console.error = function(){ send('error', arguments); try{_error.apply(console, arguments);}catch(e){} };
+
+  window.addEventListener('error', function(e){
+    send('error', ['❌ ' + e.message + ' (خط ' + e.lineno + ')']);
+  });
+
+  try {
+    /* =====================================
+   AVIZ MARKETPLACE - نسخه نهایی (کشور/شهر)
+===================================== */
+
+const $ = id => document.getElementById(id);
+
+const uid = () => {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  return Date.now().toString(36) + Math.random().toString(36).slice(2);
+};
+
+const readData = (key, fallback) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+let user = readData("aviz_user", null);
+let ads = readData("aviz_ads", []);
+let favorites = readData("aviz_favorites", []);
+let chats = readData("aviz_chats", {});
+let currentAd = null;
+let currentChatKey = null;
+let selectedMedia = [];
+let currentCategory = "همه";
+let currentPage = "home";
+let authMode = "signup";
+let pendingFavoriteId = null;
+
+/* =====================================
+   LOCATION DATA (کشورها و شهرها)
+===================================== */
+
+const countries = {
+  "ایران": [
+    "تهران", "مشهد", "اصفهان", "کرج", "شیراز", "تبریز", "قم",
+    "اهواز", "کرمانشاه", "ارومیه", "رشت", "زاهدان", "همدان",
+    "کرمان", "یزد", "اردبیل", "بندرعباس", "اراک", "قزوین",
+    "ساری", "بجنورد", "بوشهر", "بیرجند", "ایلام", "سنندج",
+    "خرم‌آباد", "گرگان", "یاسوج", "شهرکرد", "سمنان", "زنجان"
+  ],
+  "افغانستان": [
+    "کابل", "هرات", "مزار شریف", "قندهار", "جلال‌آباد",
+    " Kunduz", "غزنی", "بلخ", "بامیان", "فیروزکوه"
+  ],
+  "عراق": [
+    "بغداد", "بصره", "موصل", "اربیل", "نجف", "کربلا",
+    "سلیمانیه", "کرکوک", "دیاله", "انبار"
+  ],
+  "ترکیه": [
+    "استانبول", "آنکارا", "ازمیر", "بورسا", "آنتالیا",
+    "آدانا", "قونیه", "غازی‌عنتاب", "مرسین", "دیاربکر"
+  ],
+  "آذربایجان": [
+    "باکو", "گنجه", "سومقاییت", "لنکران", "شکی", "نخجوان"
+  ],
+  "پاکستان": [
+    "اسلام‌آباد", "کراچی", "لاهور", "پشاور", "کویته", "ملتان"
+  ],
+  "هند": [
+    "دهلی", "مومبای", "بنگلور", "کلکته", "چنای", "حیدرآباد"
+  ],
+  "روسیه": [
+    "مسکو", "سن‌پترزبورگ", "نووسیبیرسک", "یکاترینبورگ", "کازان"
+  ],
+  "آلمان": [
+    "برلین", "هامبورگ", "مونیخ", "کلن", "فرانکفورت", "اشتوتگارت"
+  ],
+  "انگلیس": [
+    "لندن", "منچستر", "بیرمنگام", "لیورپول", "ادینبرو"
+  ],
+  "فرانسه": [
+    "پاریس", "مارسی", "لیون", "تولوز", "نیس"
+  ],
+  "آمریکا": [
+    "نیویورک", "لس‌آنجلس", "شیکاگو", "هیوستون", "میامی",
+    "واشینگتن", "بوستون", "سیاتل"
+  ],
+  "کانادا": [
+    "تورنتو", "ونکوور", "مونترال", "کلگری", "اتاوا"
+  ],
+  "استرالیا": [
+    "سیدنی", "ملبورن", "بریزبن", "پرت", "آدلاید"
+  ],
+  "امارات": [
+    "دبی", "ابوظبی", "شارجه", "عجمان", "فجیره"
+  ],
+  "عربستان": [
+    "ریاض", "جده", "مکه", "مدینه", "دمام"
+  ],
+  "قطر": ["دوحه", "الوکره"],
+  "کویت": ["کویت"],
+  "عمان": ["مسقط", "صلاله"],
+  "چین": [
+    "پکن", "شانگهای", "گوانگژو", "شنژن", "هنگ‌کنگ"
+  ],
+  "ژاپن": [
+    "توکیو", "اوساکا", "کیوتو", "یوکوهاما", "ناگویا"
+  ]
+};
+
+/* =====================================
+   SUBCATEGORIES DATA
+===================================== */
+
+const subCategories = {
+  "موبایل": [
+    "گوشی هوشمند", "تبلت", "لوازم جانبی موبایل",
+    "ساعت هوشمند", "قطعات موبایل"
+  ],
+  "دیجیتال": [
+    "لپ‌تاپ", "کامپیوتر", "کنسول بازی", "دوربین عکاسی",
+    "هدفون و اسپیکر", "لوازم جانبی کامپیوتر", "تلویزیون و مانیتور"
+  ],
+  "خانه": [
+    "مبلمان", "لوازم آشپزخانه", "لوازم برقی خانگی",
+    "دکوراسیون", "فرش و موکت", "لوازم خواب"
+  ],
+  "پوشاک": [
+    "پوشاک مردانه", "پوشاک زنانه", "پوشاک بچگانه",
+    "کفش", "کیف و اکسسوری", "ساعت و زیورآلات"
+  ],
+  "وسایل نقلیه": [
+    "خودرو سواری", "موتورسیکلت", "دوچرخه",
+    "وسایل نقلیه سنگین", "قطعات و لوازم خودرو"
+  ],
+  "املاک": [
+    "فروش آپارتمان", "اجاره آپارتمان", "فروش ویلا",
+    "اجاره ویلا", "فروش زمین", "فروش مغازه", "فروش اداری"
+  ],
+  "خدمات": [
+    "خدمات منزل", "خدمات خودرو", "خدمات آموزشی",
+    "خدمات فنی و حرفه‌ای", "خدمات درمانی",
+    "خدمات زیبایی و آرایشی", "خدمات IT و دیجیتال", "رویدادها و مراسم"
+  ]
+};
+
+/* =====================================
+   CATEGORY KEYWORDS
+===================================== */
+
+const categoryKeywords = {
+  "موبایل": [
+    "گوشی", "آیفون", "iphone", "سامسونگ", "شیائومی", "xiaomi",
+    "موبایل", "تبلت", "ipad", "ساعت هوشمند", "earbuds", "ایرپاد",
+    "گلکسی", "galaxy", "پیکسل", "pixel", "هواوی", "huawei", "نوکیا"
+  ],
+  "دیجیتال": [
+    "لپ‌تاپ", "لپ تاپ", "laptop", "کامپیوتر", "pc",
+    "کنسول", "ps4", "ps5", "playstation", "xbox",
+    "دوربین", "دوربین عکاسی", "canon", "nikon", "سونی", "sony",
+    "هدفون", "headphone", "اسپیکر", "speaker", "تلویزیون", "tv",
+    "مانیتور", "monitor", "کیبورد", "keyboard", "ماوس", "mouse"
+  ],
+  "خانه": [
+    "مبلمان", "مبل", "کاناپه", "میز", "صندلی", "آشپزخانه",
+    "لوازم آشپزخانه", "یخچال", "ماشین لباسشویی", "لباسشویی",
+    "ظرفشویی", "فر", "مایکروویو", "جاروبرقی", "فرش", "موکت",
+    "پرده", "دکوراسیون", "لوستر", "تخت", "کمد"
+  ],
+  "پوشاک": [
+    "پوشاک", "لباس", "تیشرت", "شلوار", "پیراهن", "کت", "کاپشن",
+    "کفش", "کتانی", "بوت", "کیف", "کوله", "کمربند", "ساعت",
+    "عینک", "زیورآلات", "طلا", "نقره", "انگشتر", "گردنبند"
+  ],
+  "وسایل نقلیه": [
+    "خودرو", "ماشین", "بنز", "bmw", "بی ام و", "بی‌ام‌و", "پژو",
+    "سمند", "دنا", "پراید", "تیبا", "ساینا", "کوییک", "شاهین",
+    "تویوتا", "هیوندای", "کیا", "نیسان", "مزدا", "رنو",
+    "موتور", "موتورسیکلت", "دوچرخه", "کامیون", "وانت"
+  ],
+  "املاک": [
+    "آپارتمان", "خانه", "ویلا", "زمین", "کلنگی", "مغازه",
+    "مستغلات", "اداری", "تجاری", "مسکونی", "فروش", "اجاره",
+    "رهن", "ودیعه", "متراژ", "خواب", "پارکینگ", "انباری"
+  ],
+  "خدمات": [
+    "خدمات", "تعمیر", "نصب", "سرویس", "نظافت", "نقاشی", "بنا",
+    "لوله‌کشی", "برقکاری", "بنایی", "آموزش", "تدریس", "کلاس",
+    "درمان", "پزشک", "دندانپزشکی", "زیبایی", "آرایش", "ماساژ",
+    "عکاسی", "تولیدی", "پذیرایی", "مراسم", "طراحی سایت",
+    "برنامه‌نویسی", "دیجیتال مارکتینگ", "سئو"
+  ]
+};
+
+/* =====================================
+   تشخیص تطابق
+===================================== */
+
+function checkCategoryMatch(category, subCategory, title, description) {
+  if (!category) return { match: true, warnings: [] };
+
+  const text = `${title} ${description}`.toLowerCase();
+  const keywords = categoryKeywords[category] || [];
+  const foundInCategory = keywords.some(kw => text.includes(kw.toLowerCase()));
+
+  let foundInSub = true;
+  if (subCategory) {
+    const subKeywords = subCategory.split(" ").filter(w => w.length > 2);
+    foundInSub = subKeywords.some(kw => text.includes(kw.toLowerCase()));
+  }
+
+  const warnings = [];
+
+  if (!foundInCategory) {
+    warnings.push(`هیچ کلمه‌ای مرتبط با دسته «${category}» در عنوان یا توضیحات پیدا نشد.`);
+  }
+
+  if (subCategory && !foundInSub) {
+    warnings.push(`زیر‌دسته «${subCategory}» با متن آگهی هم‌خوانی ندارد.`);
+  }
+
+  const otherCategories = Object.keys(categoryKeywords).filter(c => c !== category);
+
+  for (const otherCat of otherCategories) {
+    const otherKws = categoryKeywords[otherCat] || [];
+    const foundOther = otherKws.some(kw => text.includes(kw.toLowerCase()));
+    if (foundOther && !foundInCategory) {
+      warnings.push(`به نظر می‌رسد این آگهی متعلق به دسته «${otherCat}» باشد، نه «${category}».`);
+      break;
+    }
+  }
+
+  return { match: warnings.length === 0, warnings };
+}
+
+function populateSubCategories(category) {
+  const box = $("subCategoryBox");
+  const select = $("adSubCategory");
+
+  if (!box || !select) return;
+
+  if (!category || !subCategories[category]) {
+    box.hidden = true;
+    select.innerHTML = "";
+    return;
+  }
+
+  const subs = subCategories[category];
+  select.innerHTML = `<option value="">انتخاب زیر‌دسته (اختیاری)</option>` +
+    subs.map(s => `<option>${s}</option>`).join("");
+
+  box.hidden = false;
+}
+
+function showMatchWarning() {
+  const warningBox = $("matchWarning");
+  if (!warningBox) return;
+
+  const category = $("adCategory")?.value || "";
+  const subCategory = $("adSubCategory")?.value || "";
+  const title = $("adTitle")?.value.trim() || "";
+  const description = $("adDescription")?.value.trim() || "";
+
+  if (!category || (!title && !description)) {
+    warningBox.hidden = true;
+    return;
+  }
+
+  const result = checkCategoryMatch(category, subCategory, title, description);
+
+  if (result.match) {
+    warningBox.hidden = false;
+    warningBox.className = "match-warning ok";
+    warningBox.innerHTML = `<strong>✓ دسته‌بندی با متن آگهی هم‌خوانی دارد</strong>`;
+  } else {
+    warningBox.hidden = false;
+    warningBox.className = "match-warning warn";
+    warningBox.innerHTML = `
+      <strong>⚠ هشدار تطابق دسته‌بندی</strong>
+      <ul>${result.warnings.map(w => `<li>${w}</li>`).join("")}</ul>
+    `;
+  }
+}
+
+/* =====================================
+   POPULATE COUNTRIES/CITIES
+===================================== */
+
+function populateCountries() {
+  const countrySelect = $("adCountry");
+  if (!countrySelect) return;
+
+  countrySelect.innerHTML = `<option value="">انتخاب کشور</option>` +
+    Object.keys(countries).map(c => `<option>${c}</option>`).join("");
+}
+
+function populateCities(country) {
+  const citySelect = $("adCity");
+  if (!citySelect) return;
+
+  if (!country || !countries[country]) {
+    citySelect.innerHTML = `<option value="">اول کشور را انتخاب کن</option>`;
+    citySelect.disabled = true;
+    return;
+  }
+
+  citySelect.innerHTML = `<option value="">انتخاب شهر</option>` +
+    countries[country].map(c => `<option>${c}</option>`).join("");
+  citySelect.disabled = false;
+}
+
+$("adCountry")?.addEventListener("change", () => {
+  populateCities($("adCountry").value);
+});
+
+/* =====================================
+   STORAGE
+===================================== */
+
+function saveUser() {
+  try { localStorage.setItem("aviz_user", JSON.stringify(user)); }
+  catch { showToast("خطا در ذخیره پروفایل"); }
+}
+
+function saveAds() {
+  try {
+    localStorage.setItem("aviz_ads", JSON.stringify(ads));
+    return true;
+  } catch (err) {
+    if (err.name === "QuotaExceededError" || err.code === 22) {
+      showToast("حافظه مرورگر پر شد! لطفاً آگهی‌های قدیمی را حذف کن.");
+    } else {
+      showToast("خطا در ذخیره آگهی");
+    }
+    return false;
+  }
+}
+
+function saveFavorites() {
+  try { localStorage.setItem("aviz_favorites", JSON.stringify(favorites)); }
+  catch { showToast("خطا در ذخیره علاقه‌مندی‌ها"); }
+}
+
+function saveChats() {
+  try { localStorage.setItem("aviz_chats", JSON.stringify(chats)); }
+  catch { showToast("خطا در ذخیره پیام‌ها"); }
+}
+
+/* =====================================
+   HELPERS
+===================================== */
+
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#039;"
+  })[c]);
+}
+
+function formatPrice(price) {
+  const n = Number(price);
+  if (!Number.isFinite(n)) return "—";
+  return n.toLocaleString("fa-IR") + " تومان";
+}
+
+function formatRelativeTime(ts) {
+  const diff = Date.now() - ts;
+  const m = Math.floor(diff / 60000);
+  if (m < 1) return "همین حالا";
+  if (m < 60) return `${m} دقیقه پیش`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h} ساعت پیش`;
+  const d = Math.floor(h / 24);
+  if (d < 30) return `${d} روز پیش`;
+  return new Date(ts).toLocaleDateString("fa-IR");
+}
+
+function showToast(message) {
+  let toast = $("avizToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "avizToast";
+    Object.assign(toast.style, {
+      position: "fixed",
+      bottom: "90px",
+      left: "50%",
+      transform: "translateX(-50%)",
+      background: "#7928df",
+      color: "white",
+      padding: "13px 22px",
+      borderRadius: "15px",
+      zIndex: "999999",
+      fontSize: "14px",
+      boxShadow: "0 5px 25px #0005",
+      maxWidth: "90%",
+      textAlign: "center",
+      transition: "opacity .3s"
+    });
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { toast.style.display = "none"; }, 2500);
+}
+
+function requireLogin(afterAction) {
+  if (user) return true;
+  if (typeof afterAction === "function") pendingFavoriteId = afterAction;
+  openModal("authModal");
+  return false;
+}
+
+/* =====================================
+   MODALS
+===================================== */
+
+function openModal(id) {
+  const modal = $(id);
+  if (!modal) return;
+  modal.classList.add("show");
+}
+
+function closeModal(id) {
+  const modal = $(id);
+  if (!modal) return;
+  modal.classList.remove("show");
+}
+
+document.querySelectorAll("[data-close]").forEach(button => {
+  button.addEventListener("click", () => {
+    const modal = button.closest(".modal");
+    if (modal) modal.classList.remove("show");
+  });
+});
+
+document.querySelectorAll(".modal").forEach(modal => {
+  modal.addEventListener("click", event => {
+    if (event.target === modal) modal.classList.remove("show");
+  });
+});
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+const pages = ["home", "detail", "favoritesPage", "conversationsPage", "chatPage"];
+
+function showPage(page) {
+  if (!pages.includes(page)) return;
+  pages.forEach(id => {
+    const element = $(id);
+    if (element) element.hidden = id !== page;
+  });
+  currentPage = page;
+  if (page === "home") renderAds();
+  if (page === "favoritesPage") renderFavorites();
+  if (page === "conversationsPage") renderConversations();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll(".nav [data-page]").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+document.querySelectorAll("[data-back]").forEach(button => {
+  button.addEventListener("click", () => showPage("home"));
+});
+
+if ($("chatBack")) {
+  $("chatBack").addEventListener("click", () => showPage("conversationsPage"));
+}
+
+/* =====================================
+   AUTHENTICATION
+===================================== */
+
+function setAuthMode(mode) {
+  authMode = mode;
+  if ($("authTitle")) {
+    $("authTitle").textContent =
+      mode === "signup" ? "ساخت حساب آویز" : "ورود به آویز";
+  }
+  if ($("switchAuth")) {
+    $("switchAuth").textContent =
+      mode === "signup" ? "قبلاً حساب دارم؟ ورود" : "حساب ندارم؟ ثبت‌نام";
+  }
+  if ($("signup")) $("signup").hidden = mode === "login";
+  if ($("name")) {
+    $("name").required = mode === "signup";
+    $("name").disabled = mode !== "signup";
+  }
+}
+
+if ($("switchAuth")) {
+  $("switchAuth").addEventListener("click", () => {
+    setAuthMode(authMode === "signup" ? "login" : "signup");
+  });
+}
+
+if ($("authForm")) {
+  $("authForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const phone = $("phone").value.trim();
+    const name = $("name").value.trim();
+
+    if (!/^(\+98|0098|98|0)?9\d{9}$/.test(phone)) {
+      showToast("شماره موبایل معتبر وارد کن");
+      return;
+    }
+
+    let avatar = "";
+    const avatarFile = $("avatarFile")?.files[0];
+
+    if (authMode === "signup") {
+      if (!name) { showToast("نامت را وارد کن"); return; }
+      const accounts = readData("aviz_accounts", []);
+
+      if (accounts.some(item => item.phone === phone)) {
+        showToast("این شماره قبلاً ثبت شده است");
+        return;
+      }
+
+      if (avatarFile) {
+        if (!avatarFile.type.startsWith("image/")) {
+          showToast("فقط عکس انتخاب کن");
+          return;
+        }
+        try {
+          const avatarId = uid();
+          await saveBlob(avatarId, avatarFile);
+          avatar = avatarId;
+        } catch {
+          showToast("خطا در بارگذاری عکس");
+          return;
+        }
+      }
+
+      user = { id: uid(), phone, name, avatar, createdAt: Date.now() };
+      accounts.push(user);
+      localStorage.setItem("aviz_accounts", JSON.stringify(accounts));
+    } else {
+      const accounts = readData("aviz_accounts", []);
+      const account = accounts.find(item => item.phone === phone);
+      if (!account) { showToast("حسابی با این شماره پیدا نشد"); return; }
+      user = account;
+    }
+
+    saveUser();
+    await updateProfile();
+    closeModal("authModal");
+
+    if (pendingFavoriteId) {
+      const id = pendingFavoriteId;
+      pendingFavoriteId = null;
+      toggleFavorite(id);
+    }
+
+    showToast("خوش آمدی به آویز 💜");
+    renderAds();
+    renderConversations();
+  });
+}
+
+/* =====================================
+   PROFILE
+===================================== */
+
+const avatarCache = {};
+
+async function getAvatarUrl(avatarValue) {
+  if (!avatarValue) return "";
+  if (avatarValue.startsWith("data:")) return avatarValue;
+  if (avatarCache[avatarValue]) return avatarCache[avatarValue];
+  try {
+    const blob = await getBlob(avatarValue);
+    if (!blob) return "";
+    const url = URL.createObjectURL(blob);
+    avatarCache[avatarValue] = url;
+    return url;
+  } catch {
+    return "";
+  }
+}
+
+async function updateProfile() {
+  if ($("accountBtn")) {
+    if (user?.avatar) {
+      const url = await getAvatarUrl(user.avatar);
+      $("accountBtn").innerHTML = url
+        ? `<img src="${url}" alt="پروفایل">`
+        : "♙";
+    } else {
+      $("accountBtn").innerHTML = "♙";
+    }
+  }
+
+  if ($("profileInfo")) {
+    if (!user) {
+      $("profileInfo").innerHTML = "وارد حساب خود شوید";
+      return;
+    }
+    const url = user.avatar ? await getAvatarUrl(user.avatar) : "";
+    $("profileInfo").innerHTML = `
+      <div class="seller-information">
+        ${url
+          ? `<img src="${url}" alt="">`
+          : `<div class="avatar-placeholder">👤</div>`}
+        <div>
+          <strong>${escapeHTML(user.name)}</strong>
+          <p>${escapeHTML(user.phone)}</p>
+        </div>
+      </div>
+    `;
+  }
+}
+
+async function openProfile() {
+  if (!requireLogin()) return;
+  await updateProfile();
+  openModal("profileModal");
+}
+
+$("accountBtn")?.addEventListener("click", async () => {
+  if (user) await openProfile();
+  else openModal("authModal");
+});
+
+$("navProfile")?.addEventListener("click", async () => {
+  if (user) await openProfile();
+  else openModal("authModal");
+});
+
+$("editProfile")?.addEventListener("click", () => {
+  if (!user) return;
+
+  let modal = $("editProfileModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "editProfileModal";
+    modal.className = "modal";
+    modal.innerHTML = `
+      <div class="modal-box">
+        <button class="close" id="closeEditProfile">×</button>
+        <h2>ویرایش پروفایل</h2>
+        <form id="editProfileForm">
+          <label>نام</label>
+          <input id="editName" maxlength="40" required>
+          <label>شماره تلفن</label>
+          <input id="editPhone" type="tel" required>
+          <label>عکس پروفایل</label>
+          <input id="editAvatar" type="file" accept="image/*">
+          <button class="primary full">ذخیره تغییرات</button>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    $("closeEditProfile").onclick = () => closeModal("editProfileModal");
+    modal.addEventListener("click", e => {
+      if (e.target === modal) closeModal("editProfileModal");
+    });
+  }
+
+  $("editName").value = user.name;
+  $("editPhone").value = user.phone;
+  $("editAvatar").value = "";
+  openModal("editProfileModal");
+});
+
+document.addEventListener("submit", async event => {
+  if (event.target.id !== "editProfileForm") return;
+  event.preventDefault();
+  if (!user) return;
+
+  const name = $("editName").value.trim();
+  const phone = $("editPhone").value.trim();
+  const avatarFile = $("editAvatar").files[0];
+
+  if (!name) { showToast("نام را وارد کن"); return; }
+
+  if (!/^(\+98|0098|98|0)?9\d{9}$/.test(phone)) {
+    showToast("شماره موبایل معتبر نیست");
+    return;
+  }
+
+  const accounts = readData("aviz_accounts", []);
+  if (accounts.some(a => a.phone === phone && a.id !== user.id)) {
+    showToast("این شماره متعلق به حساب دیگری است");
+    return;
+  }
+
+  let newAvatar = user.avatar;
+
+  if (avatarFile) {
+    if (!avatarFile.type.startsWith("image/")) {
+      showToast("فقط عکس انتخاب کن");
+      return;
+    }
+    try {
+      const avatarId = uid();
+      await saveBlob(avatarId, avatarFile);
+      newAvatar = avatarId;
+    } catch {
+      showToast("خطا در بارگذاری عکس");
+      return;
+    }
+  }
+
+  user.name = name;
+  user.phone = phone;
+  user.avatar = newAvatar;
+
+  const index = accounts.findIndex(a => a.id === user.id);
+  if (index !== -1) accounts[index] = user;
+  localStorage.setItem("aviz_accounts", JSON.stringify(accounts));
+
+  ads.forEach(ad => {
+    if (ad.sellerId === user.id) {
+      ad.sellerName = user.name;
+      ad.sellerPhone = user.phone;
+      ad.sellerAvatar = user.avatar || "";
+    }
+  });
+
+  saveUser();
+  saveAds();
+  await updateProfile();
+  await renderAds();
+
+  closeModal("editProfileModal");
+  showToast("پروفایل به‌روزرسانی شد ✓");
+});
+
+$("logout")?.addEventListener("click", async () => {
+  if (!confirm("از حساب خارج می‌شوی؟")) return;
+  user = null;
+  localStorage.removeItem("aviz_user");
+  closeModal("profileModal");
+  await updateProfile();
+  showToast("با موفقیت خارج شدی");
+  renderAds();
+});
+
+/* =====================================
+   MY ADS
+===================================== */
+
+$("myAds")?.addEventListener("click", async () => {
+  if (!requireLogin()) return;
+  closeModal("profileModal");
+
+  let container = $("myAdsContainer");
+  if (!container) {
+    container = document.createElement("div");
+    container.id = "myAdsContainer";
+    container.className = "modal";
+    container.innerHTML = `
+      <div class="modal-box">
+        <button class="close" id="closeMyAds">×</button>
+        <h2>آگهی‌های من</h2>
+        <div id="myAdsList" class="conversation-list"></div>
+      </div>
+    `;
+    document.body.appendChild(container);
+    $("closeMyAds").onclick = () => closeModal("myAdsContainer");
+    container.addEventListener("click", e => {
+      if (e.target === container) closeModal("myAdsContainer");
+    });
+  }
+
+  const mine = ads.filter(ad => ad.sellerId === user.id);
+
+  $("myAdsList").innerHTML = mine.length
+    ? mine.map(ad => `
+      <div class="conversation-item">
+        <strong>${escapeHTML(ad.title)}</strong>
+        <p>${formatPrice(ad.price)} — ${escapeHTML(ad.category)}${ad.subCategory ? ` / ${escapeHTML(ad.subCategory)}` : ""}</p>
+        <p>${ad.city ? `${escapeHTML(ad.city)}، ${escapeHTML(ad.country || "")}` : ""}</p>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button data-open-ad="${ad.id}" style="flex:1;padding:8px;border-radius:9px;background:transparent;color:var(--purple2);border:1px solid var(--purple);cursor:pointer">
+            مشاهده
+          </button>
+          <button data-del-ad="${ad.id}" style="flex:1;padding:8px;border-radius:9px;background:transparent;color:var(--danger);border:1px solid var(--danger);cursor:pointer">
+            حذف
+          </button>
+        </div>
+      </div>
+    `).join("")
+    : "<p class='empty'>هنوز آگهی ثبت نکرده‌ای.</p>";
+
+  openModal("myAdsContainer");
+});
+
+document.addEventListener("click", e => {
+  const openBtn = e.target.closest("[data-open-ad]");
+  if (openBtn) {
+    const id = openBtn.dataset.openAd;
+    closeModal("myAdsContainer");
+    openAd(id);
+    return;
+  }
+
+  const delBtn = e.target.closest("[data-del-ad]");
+  if (delBtn) deleteAd(delBtn.dataset.delAd);
+});
+
+/* =====================================
+   THEME
+===================================== */
+
+function applyTheme() {
+  const dark = localStorage.getItem("aviz_theme") !== "light";
+  document.body.classList.toggle("light", !dark);
+  if ($("darkMode")) $("darkMode").checked = dark;
+}
+
+$("settings")?.addEventListener("click", () => {
+  closeModal("profileModal");
+  openModal("settingsModal");
+  applyTheme();
+});
+
+$("darkMode")?.addEventListener("change", () => {
+  localStorage.setItem("aviz_theme", $("darkMode").checked ? "dark" : "light");
+  applyTheme();
+});
+
+/* =====================================
+   FILE HELPERS
+===================================== */
+
+function fileToDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* =====================================
+   INDEXEDDB
+===================================== */
+
+const DB_NAME = "AVIZ_DATABASE";
+const DB_STORE = "media";
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) {
+      reject(new Error("IndexedDB پشتیبانی نمی‌شود"));
+      return;
+    }
+    const request = indexedDB.open(DB_NAME, 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(DB_STORE)) {
+        db.createObjectStore(DB_STORE);
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function saveBlob(id, blob) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(DB_STORE, "readwrite");
+    tx.objectStore(DB_STORE).put(blob, id);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  });
+}
+
+async function getBlob(id) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction(DB_STORE).objectStore(DB_STORE).get(id);
+    request.onsuccess = () => { db.close(); resolve(request.result); };
+    request.onerror = () => { db.close(); reject(request.error); };
+  });
+}
+
+async function deleteBlob(id) {
+  try {
+    const db = await openDB();
+    return new Promise(resolve => {
+      const tx = db.transaction(DB_STORE, "readwrite");
+      tx.objectStore(DB_STORE).delete(id);
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => { db.close(); resolve(); };
+    });
+  } catch {
+    // ignore
+  }
+}
+
+/* =====================================
+   ADD AD
+===================================== */
+
+function openAddForm() {
+  if (!requireLogin()) return;
+
+  selectedMedia.forEach(item => URL.revokeObjectURL(item.preview));
+  selectedMedia = [];
+
+  $("adForm")?.reset();
+
+  if ($("mediaPreview")) $("mediaPreview").innerHTML = "";
+  if ($("subCategoryBox")) $("subCategoryBox").hidden = true;
+  if ($("matchWarning")) $("matchWarning").hidden = true;
+  populateCities("");
+  populateCountries();
+
+  openModal("adModal");
+}
+
+$("addBtn")?.addEventListener("click", openAddForm);
+$("navAdd")?.addEventListener("click", openAddForm);
+
+/* =====================================
+   زیر‌دسته‌بندی و تطابق
+===================================== */
+
+$("adCategory")?.addEventListener("change", () => {
+  populateSubCategories($("adCategory").value);
+  showMatchWarning();
+});
+
+$("adSubCategory")?.addEventListener("change", showMatchWarning);
+
+let titleTimer, descTimer;
+
+$("adTitle")?.addEventListener("input", () => {
+  clearTimeout(titleTimer);
+  titleTimer = setTimeout(showMatchWarning, 400);
+});
+
+$("adDescription")?.addEventListener("input", () => {
+  clearTimeout(descTimer);
+  descTimer = setTimeout(showMatchWarning, 400);
+});
+
+/* =====================================
+   MEDIA UPLOAD
+===================================== */
+
+$("mediaFiles")?.addEventListener("change", event => {
+  const files = Array.from(event.target.files || []);
+
+  if (selectedMedia.length + files.length > 10) {
+    showToast("حداکثر ۱۰ فایل انتخاب کن");
+    event.target.value = "";
+    return;
+  }
+
+  files.forEach(file => {
+    if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) return;
+    if (file.size > 100 * 1024 * 1024) {
+      showToast("حجم هر فایل باید کمتر از ۱۰۰ مگابایت باشد");
+      return;
+    }
+
+    selectedMedia.push({
+      id: uid(),
+      file,
+      type: file.type.startsWith("video/") ? "video" : "image",
+      preview: URL.createObjectURL(file)
+    });
+  });
+
+  renderPreview();
+  event.target.value = "";
+});
+
+function renderPreview() {
+  const box = $("mediaPreview");
+  if (!box) return;
+  box.innerHTML = "";
+
+  selectedMedia.forEach(item => {
+    const element = document.createElement("div");
+    element.className = "preview-item";
+
+    const media = document.createElement(item.type === "video" ? "video" : "img");
+    media.src = item.preview;
+    if (item.type === "video") {
+      media.controls = true;
+      media.playsInline = true;
+    }
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.onclick = () => {
+      URL.revokeObjectURL(item.preview);
+      selectedMedia = selectedMedia.filter(m => m.id !== item.id);
+      renderPreview();
+    };
+
+    element.append(media, remove);
+    box.appendChild(element);
+  });
+}
+
+/* =====================================
+   PUBLISH AD
+===================================== */
+
+$("adForm")?.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!requireLogin()) return;
+
+  const title = $("adTitle").value.trim();
+  const category = $("adCategory").value;
+  const subCategory = $("adSubCategory")?.value || "";
+  const price = Number($("adPrice").value);
+  const description = $("adDescription").value.trim();
+  const country = $("adCountry").value;
+  const city = $("adCity").value;
+
+  if (!title || !category || !description) {
+    showToast("اطلاعات آگهی را کامل کن");
+    return;
+  }
+
+  if (!Number.isFinite(price) || price < 0) {
+    showToast("قیمت معتبر وارد کن");
+    return;
+  }
+
+  if (!country || !city) {
+    showToast("کشور و شهر را انتخاب کن");
+    return;
+  }
+
+  const match = checkCategoryMatch(category, subCategory, title, description);
+
+  if (!match.match) {
+    const proceed = confirm(
+      `⚠ هشدار: دسته‌بندی انتخابی با متن آگهی هم‌خوانی ندارد.\n\n` +
+      match.warnings.map(w => "• " + w).join("\n") +
+      `\n\nآیا با این وجود می‌خواهی آگهی را منتشر کنی؟`
+    );
+    if (!proceed) return;
+  }
+
+  const submitBtn = event.submitter || event.target.querySelector("button.primary");
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "در حال انتشار...";
+  }
+
+  const id = uid();
+  const media = [];
+
+  try {
+    for (const item of selectedMedia) {
+      await saveBlob(item.id, item.file);
+      media.push({ id: item.id, type: item.type });
+    }
+  } catch (err) {
+    showToast("خطا در ذخیره عکس یا ویدیو");
+    for (const item of media) await deleteBlob(item.id);
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "انتشار آگهی";
+    }
+    return;
+  }
+
+  const ad = {
+    id,
+    adNumber: "AVZ-" + Date.now().toString().slice(-8) + "-" + Math.random().toString(36).slice(2, 5).toUpperCase(),
+    title,
+    category,
+    subCategory,
+    price,
+    description,
+    country,
+    city,
+    media,
+    sellerId: user.id,
+    sellerName: user.name,
+    sellerPhone: user.phone,
+    sellerAvatar: user.avatar || "",
+    createdAt: Date.now()
+  };
+
+  ads.unshift(ad);
+
+  if (!saveAds()) {
+    ads.shift();
+    for (const item of media) await deleteBlob(item.id);
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "انتشار آگهی";
+    }
+    return;
+  }
+
+  selectedMedia.forEach(item => URL.revokeObjectURL(item.preview));
+  selectedMedia = [];
+
+  $("adForm").reset();
+  $("mediaPreview").innerHTML = "";
+  if ($("subCategoryBox")) $("subCategoryBox").hidden = true;
+  if ($("matchWarning")) $("matchWarning").hidden = true;
+  populateCities("");
+
+  closeModal("adModal");
+
+  await renderAds();
+  await updateProfile();
+  showPage("home");
+
+  showToast("آگهی با موفقیت منتشر شد! 💜");
+});
+
+/* =====================================
+   AD CARDS
+===================================== */
+
+const imageCache = {};
+
+async function getAdImage(ad) {
+  const firstImage = ad.media?.find(item => item.type === "image");
+  if (!firstImage) return "";
+  if (firstImage.data) return firstImage.data;
+  if (imageCache[firstImage.id]) return imageCache[firstImage.id];
+  try {
+    const blob = await getBlob(firstImage.id);
+    if (!blob) return "";
+    const url = URL.createObjectURL(blob);
+    imageCache[firstImage.id] = url;
+    return url;
+  } catch {
+    return "";
+  }
+}
+
+async function renderAds() {
+  const container = $("ads");
+  if (!container) return;
+
+  const search = $("search")?.value.trim().toLowerCase() || "";
+  const sort = $("sort")?.value || "new";
+
+  let result = [...ads];
+
+  if (currentCategory !== "همه") {
+    result = result.filter(ad => ad.category === currentCategory);
+  }
+
+  if (search) {
+    result = result.filter(ad =>
+      `${ad.title} ${ad.description} ${ad.category} ${ad.subCategory || ""} ${ad.city || ""} ${ad.country || ""}`
+        .toLowerCase().includes(search)
+    );
+  }
+
+  if (sort === "new") result.sort((a, b) => b.createdAt - a.createdAt);
+  if (sort === "cheap") result.sort((a, b) => a.price - b.price);
+  if (sort === "expensive") result.sort((a, b) => b.price - a.price);
+
+  $("empty").hidden = result.length !== 0;
+
+  const cards = await Promise.all(result.map(async ad => {
+    const image = await getAdImage(ad);
+    const favorite = favorites.includes(ad.id);
+    const loc = ad.city ? `${ad.city}${ad.country ? "، " + ad.country : ""}` : "";
+
+    return `
+      <article class="ad-card" data-id="${ad.id}">
+        <div class="ad-card-image">
+          ${image
+            ? `<img src="${image}" alt="${escapeHTML(ad.title)}" loading="lazy">`
+            : `<div class="no-image">📦</div>`}
+          <button class="favorite-btn ${favorite ? "active" : ""}" data-fav="${ad.id}">
+            ${favorite ? "♥" : "♡"}
+          </button>
+        </div>
+        <div class="ad-card-info">
+          <h3>${escapeHTML(ad.title)}</h3>
+          <strong>${formatPrice(ad.price)}</strong>
+          <p>${escapeHTML(ad.category)}${ad.subCategory ? `<span class="sub-cat">${escapeHTML(ad.subCategory)}</span>` : ""}</p>
+          ${loc ? `<small class="location-tag">📍 ${escapeHTML(loc)}</small>` : ""}
+          <small>${formatRelativeTime(ad.createdAt)}</small>
+        </div>
+      </article>
+    `;
+  }));
+
+  container.innerHTML = cards.join("");
+}
+
+document.addEventListener("click", event => {
+  const favBtn = event.target.closest("[data-fav]");
+  if (favBtn) {
+    event.stopPropagation();
+    toggleFavorite(favBtn.dataset.fav);
+    return;
+  }
+
+  const card = event.target.closest(".ad-card");
+  if (card) openAd(card.dataset.id);
+});
+
+/* =====================================
+   SEARCH & CATEGORY
+===================================== */
+
+let searchTimer;
+
+$("search")?.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(renderAds, 250);
+});
+
+$("sort")?.addEventListener("change", renderAds);
+
+document.querySelectorAll("[data-cat]").forEach(button => {
+  button.addEventListener("click", () => {
+    currentCategory = button.dataset.cat;
+    document.querySelectorAll("[data-cat]").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+    renderAds();
+  });
+});
+
+/* =====================================
+   AD DETAILS
+===================================== */
+
+let detailBlobUrls = [];
+
+function cleanupDetailBlobUrls() {
+  detailBlobUrls.forEach(url => URL.revokeObjectURL(url));
+  detailBlobUrls = [];
+}
+
+async function openAd(id) {
+  const ad = ads.find(item => item.id === id);
+  if (!ad) {
+    showToast("این آگهی دیگر موجود نیست");
+    return;
+  }
+
+  currentAd = ad;
+  cleanupDetailBlobUrls();
+
+  const content = $("detailContent");
+  if (!content) return;
+
+  content.innerHTML = `<p class="empty">در حال بارگذاری...</p>`;
+
+  let gallery = "";
+
+  for (const item of ad.media || []) {
+    if (item.type === "image") {
+      let src = "";
+      if (item.data) src = item.data;
+      else {
+        try {
+          const blob = await getBlob(item.id);
+          if (blob) {
+            src = URL.createObjectURL(blob);
+            detailBlobUrls.push(src);
+          }
+        } catch {}
+      }
+      if (src) {
+        gallery += `<img class="detail-media" src="${src}" alt="${escapeHTML(ad.title)}" loading="lazy">`;
+      }
+    }
+
+    if (item.type === "video") {
+      try {
+        const blob = await getBlob(item.id);
+        if (blob) {
+          const url = URL.createObjectURL(blob);
+          detailBlobUrls.push(url);
+          gallery += `
+            <video class="detail-media" controls playsinline preload="metadata">
+              <source src="${url}">
+            </video>
+          `;
+        }
+      } catch {}
+    }
+  }
+
+  if (!gallery) {
+    gallery = `<div class="no-image" style="height:250px;border-radius:14px">📦</div>`;
+  }
+
+  const isMine = user && user.id === ad.sellerId;
+  const favorite = favorites.includes(ad.id);
+
+  const sellerAvatarUrl = ad.sellerAvatar
+    ? await getAvatarUrl(ad.sellerAvatar)
+    : "";
+
+  const locationText = ad.city
+    ? `${escapeHTML(ad.city)}${ad.country ? `، ${escapeHTML(ad.country)}` : ""}`
+    : "—";
+
+  const cleanPhone = String(ad.sellerPhone || "").replace(/[^\d+]/g, "");
+
+  content.innerHTML = `
+    <div class="detail-gallery">${gallery}</div>
+
+    <div class="detail-main">
+      <h2>${escapeHTML(ad.title)}</h2>
+
+      <h2 class="detail-price">${formatPrice(ad.price)}</h2>
+
+      <h3>توضیحات آگهی</h3>
+
+      <p class="detail-description">${escapeHTML(ad.description)}</p>
+
+      <div class="ad-information">
+        <p>دسته‌بندی: ${escapeHTML(ad.category)}${ad.subCategory ? ` / ${escapeHTML(ad.subCategory)}` : ""}</p>
+        <p>موقعیت: ${locationText}</p>
+        <p>شماره آگهی: <strong>${escapeHTML(ad.adNumber)}</strong></p>
+        <p>تاریخ ثبت: ${new Date(ad.createdAt).toLocaleDateString("fa-IR")}</p>
+      </div>
+
+      <div class="seller-box">
+        <h3>اطلاعات فروشنده</h3>
+        <div class="seller-information">
+          ${sellerAvatarUrl
+            ? `<img src="${sellerAvatarUrl}" alt="فروشنده">`
+            : `<div class="avatar-placeholder">👤</div>`}
+          <div>
+            <strong>${escapeHTML(ad.sellerName)}</strong>
+            <p>${escapeHTML(ad.sellerPhone)}</p>
+          </div>
+        </div>
+
+        <div class="seller-actions">
+          <a class="call-seller" href="tel:${cleanPhone}" id="callSellerBtn">
+            ☎ تماس با فروشنده
+          </a>
+          <button class="chat-btn" data-chat="${ad.id}" id="chatSellerBtn">
+            💬 پیام به فروشنده
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-actions">
+        <button data-fav="${ad.id}">
+          ${favorite ? "♥ حذف از علاقه‌مندی‌ها" : "♡ افزودن به علاقه‌مندی‌ها"}
+        </button>
+        ${isMine ? `<button class="danger-btn" data-del="${ad.id}">🗑 حذف آگهی</button>` : ""}
+      </div>
+    </div>
+  `;
+
+  showPage("detail");
+
+  const callBtn = $("callSellerBtn");
+  if (callBtn) {
+    callBtn.addEventListener("click", event => {
+      event.preventDefault();
+      try {
+        window.location.href = `tel:${cleanPhone}`;
+      } catch {
+        window.open(`tel:${cleanPhone}`, "_self");
+      }
+    });
+  }
+
+  const chatBtn = $("chatSellerBtn");
+  if (chatBtn) {
+    chatBtn.addEventListener("click", () => {
+      if (isMine) {
+        showPage("conversationsPage");
+        renderConversations();
+      } else {
+        openChat(ad.id);
+      }
+    });
+  }
+}
+
+document.addEventListener("click", event => {
+  const delBtn = event.target.closest("[data-del]");
+  if (delBtn) deleteAd(delBtn.dataset.del);
+});
+
+/* =====================================
+   DELETE AD
+===================================== */
+
+async function deleteAd(id) {
+  const ad = ads.find(item => item.id === id);
+  if (!ad || !user || ad.sellerId !== user.id) {
+    showToast("اجازه حذف این آگهی را نداری");
+    return;
+  }
+
+  if (!confirm("آیا از حذف آگهی مطمئنی؟")) return;
+
+  for (const item of ad.media || []) {
+    await deleteBlob(item.id);
+  }
+
+  Object.keys(chats).forEach(key => {
+    if (key.startsWith(id + "::")) delete chats[key];
+  });
+
+  ads = ads.filter(item => item.id !== id);
+  favorites = favorites.filter(item => item !== id);
+
+  saveAds();
+  saveFavorites();
+  saveChats();
+
+  await renderAds();
+  await renderFavorites();
+  renderConversations();
+  await updateProfile();
+
+  closeModal("myAdsContainer");
+  showPage("home");
+  showToast("آگهی حذف شد");
+}
+
+/* =====================================
+   FAVORITES
+===================================== */
+
+function toggleFavorite(id) {
+  if (!user) {
+    pendingFavoriteId = id;
+    openModal("authModal");
+    return;
+  }
+
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item => item !== id);
+    showToast("از علاقه‌مندی‌ها حذف شد");
+  } else {
+    favorites.push(id);
+    showToast("به علاقه‌مندی‌ها اضافه شد 💜");
+  }
+
+  saveFavorites();
+
+  if (currentAd?.id === id && currentPage === "detail") {
+    openAd(id);
+  } else {
+    renderAds();
+    renderFavorites();
+  }
+}
+
+async function renderFavorites() {
+  const container = $("favoriteAds");
+  if (!container) return;
+
+  const list = ads.filter(ad => favorites.includes(ad.id));
+
+  if (!list.length) {
+    container.innerHTML = "<p class='empty'>هنوز آگهی موردعلاقه‌ای نداری.</p>";
+    return;
+  }
+
+  const cards = await Promise.all(list.map(async ad => {
+    const image = await getAdImage(ad);
+    return `
+      <article class="ad-card" data-id="${ad.id}">
+        <div class="ad-card-image">
+          ${image ? `<img src="${image}" alt="" loading="lazy">` : `<div class="no-image">📦</div>`}
+        </div>
+        <div class="ad-card-info">
+          <h3>${escapeHTML(ad.title)}</h3>
+          <strong>${formatPrice(ad.price)}</strong>
+        </div>
+      </article>
+    `;
+  }));
+
+  container.innerHTML = cards.join("");
+}
+
+/* =====================================
+   CHAT SYSTEM
+===================================== */
+
+function chatKey(adId, buyerId) {
+  return `${adId}::${buyerId}`;
+}
+
+function openChat(adId) {
+  if (!requireLogin()) return;
+
+  const ad = ads.find(item => item.id === adId);
+  if (!ad) { showToast("این آگهی دیگر موجود نیست"); return; }
+
+  if (ad.sellerId === user.id) {
+    showToast("این آگهی متعلق به خودت است");
+    return;
+  }
+
+  const key = chatKey(ad.id, user.id);
+  currentChatKey = key;
+  if (!chats[key]) chats[key] = [];
+
+  $("chatTitle").textContent = ad.title;
+  showPage("chatPage");
+  renderMessages();
+}
+
+function renderMessages() {
+  const container = $("messages");
+  if (!container || !currentChatKey) return;
+
+  const messages = chats[currentChatKey] || [];
+
+  if (!messages.length) {
+    container.innerHTML = `<p class="empty">هنوز پیامی نداری. اولین پیام را بفرست!</p>`;
+    return;
+  }
+
+  const [adId] = currentChatKey.split("::");
+  const ad = ads.find(a => a.id === adId);
+  const isSellerView = user && ad && ad.sellerId === user.id;
+
+  container.innerHTML = messages.map(message => {
+    const isMine = message.senderId === user.id;
+    const senderLabel = isSellerView
+      ? (isMine ? "شما (فروشنده)" : "خریدار")
+      : (isMine ? "شما" : "فروشنده");
+
+    return `
+      <div class="message ${isMine ? "my-message" : "other-message"}">
+        <div>${escapeHTML(message.text)}</div>
+        <small>${senderLabel} — ${new Date(message.createdAt).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })}</small>
+      </div>
+    `;
+  }).join("");
+
+  container.scrollTop = container.scrollHeight;
+}
+
+$("chatForm")?.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!requireLogin() || !currentChatKey) return;
+
+  const input = $("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+
+  if (!chats[currentChatKey]) chats[currentChatKey] = [];
+  chats[currentChatKey].push({
+    id: uid(),
+    senderId: user.id,
+    text,
+    createdAt: Date.now()
+  });
+
+  saveChats();
+  input.value = "";
+  renderMessages();
+});
+
+/* =====================================
+   CONVERSATIONS
+===================================== */
+
+function renderConversations() {
+  const container = $("conversationList");
+  if (!container) return;
+
+  if (!user) {
+    container.innerHTML = "<p class='empty'>برای مشاهده چت‌ها وارد شو.</p>";
+    return;
+  }
+
+  const threadKeys = Object.keys(chats).filter(key => {
+    const [adId, buyerId] = key.split("::");
+    const ad = ads.find(a => a.id === adId);
+    if (!ad) return false;
+    return ad.sellerId === user.id || buyerId === user.id;
+  });
+
+  if (!threadKeys.length) {
+    container.innerHTML = "<p class='empty'>هنوز گفت‌وگویی نداری.</p>";
+    return;
+  }
+
+  threadKeys.sort((a, b) => {
+    const la = chats[a]?.[chats[a].length - 1]?.createdAt || 0;
+    const lb = chats[b]?.[chats[b].length - 1]?.createdAt || 0;
+    return lb - la;
+  });
+
+  container.innerHTML = threadKeys.map(key => {
+    const [adId, buyerId] = key.split("::");
+    const ad = ads.find(a => a.id === adId);
+    if (!ad) return "";
+
+    const messages = chats[key] || [];
+    const last = messages[messages.length - 1];
+    const accounts = readData("aviz_accounts", []);
+    const buyer = accounts.find(a => a.id === buyerId);
+    const isSellerView = ad.sellerId === user.id;
+
+    const title = isSellerView
+      ? `${ad.title} — با ${buyer?.name || "خریدار"}`
+      : ad.title;
+
+    return `
+      <div class="conversation-item" data-thread="${key}">
+        <strong>${escapeHTML(title)}</strong>
+        <p>${last ? escapeHTML(last.text) : "برای شروع گفتگو کلیک کن"}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+document.addEventListener("click", event => {
+  const thread = event.target.closest("[data-thread]");
+  if (!thread) return;
+  openConversation(thread.dataset.thread);
+});
+
+function openConversation(key) {
+  if (!requireLogin()) return;
+
+  const [adId] = key.split("::");
+  const ad = ads.find(item => item.id === adId);
+  if (!ad) { showToast("این آگهی دیگر موجود نیست"); return; }
+
+  currentChatKey = key;
+  $("chatTitle").textContent = ad.title;
+  showPage("chatPage");
+  renderMessages();
+}
+
+/* =====================================
+   START APP
+===================================== */
+
+async function startApp() {
+  applyTheme();
+  await updateProfile();
+  setAuthMode("signup");
+
+  populateCountries();
+  populateCities("");
+
+  await renderAds();
+  await renderFavorites();
+  renderConversations();
+
+  showPage("home");
+}
+
+startApp();
+  } catch(err) {
+    send('error', ['❌ ' + err.message]);
+  }
+})();
+</script>
+</body>
+</html>
